@@ -1,4 +1,8 @@
 """One or more tests for each milestone."""
+import random
+
+import pytest
+
 from app import core
 
 
@@ -26,3 +30,31 @@ def test_unseen_words_are_not_zero_and_probabilities_add_to_one():
     model = tiny_model()
     assert model.probability("a", ("a",)) > 0
     assert abs(sum(model.probability(w, ("a",)) for w in model.vocab) - 1) < 1e-9
+
+
+# Milestone 3
+@pytest.fixture
+def science_model():
+    return core.NGramModel().train(core.load_corpus())
+
+
+def test_expand_makes_a_longer_sentence(science_model):
+    result = core.expand(science_model, "- The water cycle", rng=random.Random(1))
+    assert result.startswith("The water cycle ")
+    assert result.endswith((".", "..."))
+
+
+def test_same_seed_gives_same_result(science_model):
+    first = core.expand(science_model, "plants need", rng=random.Random(7))
+    assert first == core.expand(science_model, "plants need", rng=random.Random(7))
+
+
+@pytest.mark.parametrize("bad", ["", "---", "quantum blockchain"])
+def test_bad_input_gives_a_clear_error(science_model, bad):
+    with pytest.raises(ValueError):
+        core.expand(science_model, bad)
+
+
+def test_word_limit_is_respected(science_model):
+    result = core.expand(science_model, "plants", max_words=2, rng=random.Random(1))
+    assert len(result.rstrip(".").split()) <= 3

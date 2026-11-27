@@ -1,4 +1,5 @@
 """Educational Content Expander: a next-word predictor built from scratch."""
+import random
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -55,3 +56,68 @@ class NGramModel:
         context = tuple(context)[-(self.n - 1):]
         followers = self.counts.get(context, Counter())
         return (followers[word] + self.k) / (sum(followers.values()) + self.k * len(self.vocab))
+
+
+# --- Milestone 3: expand a short input ---
+def repeats(words: list[str], next_word: str) -> bool:
+    """True if adding next_word would repeat a 3-word phrase. This stops loops."""
+    longer = words + [next_word]
+    phrases = [tuple(longer[i:i + 3]) for i in range(len(longer) - 2)]
+    return bool(phrases) and phrases[-1] in phrases[:-1]
+
+
+def next_words(model: NGramModel, history: list[str], allow_end: bool = True) -> list[str]:
+    """Words seen after the longest matching context. Backs off to a shorter context if needed.
+
+    We only pick words that were really seen. Add-k gives every unseen word a small
+    probability, and together those would often produce nonsense sentences.
+    """
+    for size in range(model.n - 1, 0, -1):
+        context = tuple(history[-size:])
+        words = [w for w in model.counts.get(context, {}) if allow_end or w != END]
+        if words:
+            # Most likely first; alphabetical order breaks ties, so a seed gives the same result.
+            return sorted(words, key=lambda w: (-model.probability(w, context), w))
+    return []
+
+
+def expand(model: NGramModel, text: str, max_words: int = 20, top_k: int = 3,
+           rng: random.Random | None = None) -> str:
+    """Continue `text` one word at a time until the sentence ends or max_words is reached."""
+    if max_words < 1 or top_k < 1:
+        raise ValueError("max_words and top_k must be at least 1")
+    rng = rng or random.Random()
+    words = tokenize(text)
+    if not words:
+        raise ValueError("Please type at least one word.")
+    if words[-1] not in model.vocab:
+        raise ValueError(f"I don't know the word '{words[-1]}'. Try a phrase that uses words from the corpus.")
+
+    history = [START] * (model.n - 1) + words
+    added = 0
+    finished = False
+    while added < max_words:
+        candidates = next_words(model, history, allow_end=added > 0)
+        choices = [w for w in candidates if not repeats(history[model.n - 1:], w)][:top_k]
+        if not choices:
+            break
+        # The context that produced these choices decides how likely each one is.
+        context = next(
+            tuple(history[-size:]) for size in range(model.n - 1, 0, -1)
+            if choices[0] in model.counts.get(tuple(history[-size:]), {})
+        )
+        weights = [model.probability(w, context) for w in choices]
+        word = rng.choices(choices, weights=weights)[0]
+        if word == END:
+            finished = True
+            break
+        history.append(word)
+        added += 1
+
+    if added == 0:
+        raise ValueError("I can't continue that phrase. Try removing the last word.")
+    # The word limit may land exactly on the natural end of a sentence.
+    if not finished and added == max_words:
+        finished = next_words(model, history)[:1] == [END]
+    sentence = " ".join(history[model.n - 1:])
+    return sentence[0].upper() + sentence[1:] + ("." if finished else "...")
