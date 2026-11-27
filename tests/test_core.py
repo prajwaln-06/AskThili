@@ -58,3 +58,19 @@ def test_bad_input_gives_a_clear_error(science_model, bad):
 def test_word_limit_is_respected(science_model):
     result = core.expand(science_model, "plants", max_words=2, rng=random.Random(1))
     assert len(result.rstrip(".").split()) <= 3
+
+
+# Milestone 4
+def test_cli_prints_and_saves_an_expansion(capsys, tmp_path):
+    from app.cli import main
+    target = tmp_path / "lesson.txt"
+    main(["expand", "plants need", "--seed", "1", "--save", str(target)])
+    assert "1. Plants need " in capsys.readouterr().out
+    assert target.read_text(encoding="utf-8").startswith("1. Plants need ")
+
+
+def test_cli_explains_unknown_words(capsys):
+    from app.cli import main
+    with pytest.raises(SystemExit):
+        main(["expand", "blockchain"])
+    assert "I don't know the word" in capsys.readouterr().err
