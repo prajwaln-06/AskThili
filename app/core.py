@@ -1,24 +1,22 @@
-"""Your code. One stub per milestone; build them in order and keep each one small."""
+"""Educational Content Expander: a next-word predictor built from scratch."""
+import re
+from pathlib import Path
 
-# --- Milestone 1: Gather a corpus of educational texts relevant to a subject.
-# Hint: Identify and preprocess a suitable collection of educational texts.
-def milestone_1():  # TODO(milestone 1)
-    raise NotImplementedError("TODO(milestone 1)")
-
-
-# --- Milestone 2: Build the n-gram model, including add-k smoothing.
-# Hint: Implement n-gram counting and apply add-k smoothing to build your language model.
-def milestone_2():  # TODO(milestone 2)
-    raise NotImplementedError("TODO(milestone 2)")
+DEFAULT_CORPUS = Path(__file__).resolve().parent.parent / "corpus" / "science.txt"
 
 
-# --- Milestone 3: Implement text generation to expand short inputs.
-# Hint: Use your n-gram model to generate sequences of words, expanding the initial input.
-def milestone_3():  # TODO(milestone 3)
-    raise NotImplementedError("TODO(milestone 3)")
+# --- Milestone 1: gather and preprocess the corpus ---
+def tokenize(text: str) -> list[str]:
+    """Lowercase the text and keep only words and numbers."""
+    return re.findall(r"[a-z0-9]+(?:['-][a-z0-9]+)*", text.lower())
 
 
-# --- Milestone 4: Develop a simple CLI for text input and expansion output.
-# Hint: Design a simple command-line interface to accept user input and display the generated expansions.
-def milestone_4():  # TODO(milestone 4)
-    raise NotImplementedError("TODO(milestone 4)")
+def preprocess(text: str) -> list[list[str]]:
+    """Turn raw text into a list of sentences, each a list of words."""
+    lines = [line for line in text.splitlines() if not line.lstrip().startswith("#")]
+    pieces = re.split(r"[.!?]+", " ".join(lines))
+    return [words for words in (tokenize(piece) for piece in pieces) if words]
+
+
+def load_corpus(path: str | Path = DEFAULT_CORPUS) -> list[list[str]]:
+    return preprocess(Path(path).read_text(encoding="utf-8"))

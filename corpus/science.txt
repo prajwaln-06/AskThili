@@ -1,0 +1,66 @@
+# Basic school science. Original sentences written for this project.
+# One topic per block. Lines that start with # are ignored.
+
+# Plants
+Plants need sunlight to make their own food.
+Plants need water to grow and stay healthy.
+Plants need air to make their own food.
+Plants use sunlight to make food in their leaves.
+Plants take in water through their roots.
+Plants take in carbon dioxide through tiny holes in their leaves.
+The roots of a plant hold it firmly in the soil.
+The roots of a plant take in water from the soil.
+The stem of a plant carries water to the leaves.
+The leaves of a plant make food for the whole plant.
+Photosynthesis is the process that plants use to make food.
+Photosynthesis takes place mainly in the leaves of a plant.
+Photosynthesis uses sunlight and water and carbon dioxide.
+During photosynthesis plants release oxygen into the air.
+Chlorophyll is the green substance that helps plants capture sunlight.
+A seed needs water and air and warmth to start growing.
+Flowers help many plants to make new seeds.
+
+# Water cycle
+The water cycle describes how water moves around the earth.
+The water cycle has no beginning and no end.
+Heat from the sun causes water to evaporate from rivers and oceans.
+Evaporation is the process in which liquid water changes into water vapor.
+Water vapor rises into the air and cools down.
+Condensation is the process in which water vapor changes into liquid water.
+Clouds are made of tiny drops of water or crystals of ice.
+Precipitation is water that falls from clouds as rain or snow.
+Rain flows into rivers and lakes and oceans.
+Some rain soaks into the soil and becomes groundwater.
+Rivers carry water from the land back to the oceans.
+
+# Solar system
+The sun is a star at the center of our solar system.
+The sun gives the earth light and heat.
+The earth is the third planet from the sun.
+The earth moves around the sun once every year.
+The earth spins on its axis once every day.
+The spinning of the earth causes day and night.
+The moon moves around the earth about once every month.
+The moon does not make its own light.
+The moon reflects light from the sun.
+A planet is a large body that moves around a star.
+
+# Matter
+Matter is anything that has mass and takes up space.
+Matter can exist as a solid or a liquid or a gas.
+A solid has a fixed shape and a fixed volume.
+A liquid has a fixed volume but no fixed shape.
+A gas has no fixed shape and no fixed volume.
+Heating a solid can change it into a liquid.
+Heating a liquid can change it into a gas.
+Cooling a gas can change it into a liquid.
+Cooling a liquid can change it into a solid.
+
+# Human body
+The heart pumps blood to all parts of the body.
+The lungs take in oxygen from the air.
+The brain controls the actions of the body.
+The skeleton gives the body its shape and support.
+Muscles help the body to move.
+The stomach helps to break down the food we eat.
+Blood carries oxygen and food to all parts of the body.
